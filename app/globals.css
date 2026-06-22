@@ -1,149 +1,152 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* base surfaces */
-  --background: #0a0e0f;
-  --bg-soft: #10161a;
-  --bg-elevated: #151c21;
-  --terminal-bg: #0c1113;
-  --terminal-bar: #1a2227;
+  /* warm paper surfaces */
+  --paper: #f3ead7;
+  --paper-soft: #fbf6ec;
+  --paper-card: #fcf8ee;
+  --peach: #f6e6dc;
+  --sage: #e7efe4;
+  --sky: #e6ebef;
+  --cream-deep: #ede0c8;
 
-  /* text */
-  --foreground: #e6f0ed;
-  --muted: #94a8a3;
-  --muted-strong: #c2cfca;
+  /* ink */
+  --ink: #2f2b25;
+  --ink-soft: #6f675b;
+  --ink-faint: #9a9081;
 
   /* lines */
-  --border: #1f2a2e;
-  --border-strong: #2c3a3f;
+  --line: #e2d6bf;
+  --line-strong: #cdbda0;
 
   /* accents */
-  --primary: #39ff8b;
-  --primary-dim: #1fae5e;
-  --secondary: #2de2e6;
-  --warning: #ffb454;
-  --danger: #ff5d5d;
-
-  /* ANSI terminal palette (command syntax highlighting) */
-  --ansi-green: #5ef79a;
-  --ansi-cyan: #5ad6e0;
-  --ansi-yellow: #ffd479;
-  --ansi-magenta: #c792ea;
-  --ansi-blue: #7aa2f7;
-  --ansi-red: #ff6b6b;
+  --primary: #4e7f74; /* sage teal — buttons */
+  --primary-dim: #3c6359;
+  --accent: #bd4a2e; /* terracotta red — balloon */
+  --accent-soft: #d98a52; /* warm ochre */
+  --gold: #c79a3f;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-bg-soft: var(--bg-soft);
-  --color-bg-elevated: var(--bg-elevated);
-  --color-terminal-bg: var(--terminal-bg);
-  --color-terminal-bar: var(--terminal-bar);
+  --color-paper: var(--paper);
+  --color-paper-soft: var(--paper-soft);
+  --color-paper-card: var(--paper-card);
+  --color-peach: var(--peach);
+  --color-sage: var(--sage);
+  --color-sky: var(--sky);
+  --color-cream-deep: var(--cream-deep);
 
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-muted-strong: var(--muted-strong);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
 
-  --color-border: var(--border);
-  --color-border-strong: var(--border-strong);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
 
   --color-primary: var(--primary);
   --color-primary-dim: var(--primary-dim);
-  --color-secondary: var(--secondary);
-  --color-warning: var(--warning);
-  --color-danger: var(--danger);
-
-  --color-ansi-green: var(--ansi-green);
-  --color-ansi-cyan: var(--ansi-cyan);
-  --color-ansi-yellow: var(--ansi-yellow);
-  --color-ansi-magenta: var(--ansi-magenta);
-  --color-ansi-blue: var(--ansi-blue);
-  --color-ansi-red: var(--ansi-red);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-gold: var(--gold);
 
   --font-sans: var(--font-geist-sans);
+  --font-serif: var(--font-fraunces);
   --font-mono: var(--font-geist-mono);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Selection */
 ::selection {
-  background: color-mix(in srgb, var(--primary) 30%, transparent);
-  color: var(--foreground);
+  background: color-mix(in srgb, var(--primary) 28%, transparent);
+  color: var(--ink);
 }
 
-/* Thin themed scrollbar */
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--border-strong) transparent;
+  scrollbar-color: var(--line-strong) transparent;
 }
 
 /* ---------------------------------------------------------------- *
- * Reusable component utilities
+ * Reusable vintage utilities
  * ---------------------------------------------------------------- */
 
-/* Faux terminal window chrome */
-@utility terminal-window {
-  border: 1px solid var(--border-strong);
-  border-radius: 0.85rem;
-  background: var(--terminal-bg);
-  overflow: hidden;
+/* Eyebrow / small-caps label */
+@utility eyebrow {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* Paper card with a soft double-frame, like an old print */
+@utility paper-frame {
+  background: var(--paper-card);
+  border: 1px solid var(--line-strong);
+  border-radius: 0.5rem;
   box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--primary) 6%, transparent),
-    0 30px 80px -30px rgba(0, 0, 0, 0.9),
-    0 0 70px -25px color-mix(in srgb, var(--primary) 55%, transparent);
+    0 0 0 4px var(--paper-card),
+    0 0 0 5px var(--line),
+    0 18px 40px -30px rgba(60, 45, 25, 0.5);
 }
 
-/* Green->cyan gradient text for headlines */
-@utility text-gradient {
-  background-image: linear-gradient(
-    100deg,
-    var(--primary) 0%,
-    var(--secondary) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* Pill button — filled (sage teal) */
+@utility btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.6rem 1.4rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  transition:
+    transform 0.18s ease,
+    background-color 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease;
 }
 
-/* Soft accent glow */
-@utility glow {
-  box-shadow: 0 0 45px -10px color-mix(in srgb, var(--primary) 70%, transparent);
-}
-
-/* Faint dotted backdrop for the hero */
-@utility grid-bg {
+/* Hand-drawn dotted divider/path */
+@utility dotted-rule {
   background-image: radial-gradient(
-    color-mix(in srgb, var(--primary) 9%, transparent) 1px,
-    transparent 1px
+    circle,
+    var(--line-strong) 1.4px,
+    transparent 1.6px
   );
-  background-size: 24px 24px;
+  background-size: 12px 2px;
+  background-repeat: repeat-x;
 }
 
-/* Blinking terminal cursor */
-@utility cursor {
-  display: inline-block;
-  width: 0.6ch;
-  background: var(--primary);
-  color: transparent;
-  animation: blink 1.05s step-end infinite;
+/* Subtle paper grain via layered noise-ish gradient */
+@utility paper-grain {
+  background-image:
+    radial-gradient(
+      circle at 20% 30%,
+      color-mix(in srgb, var(--cream-deep) 50%, transparent),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 80% 70%,
+      color-mix(in srgb, var(--peach) 40%, transparent),
+      transparent 45%
+    );
 }
 
-@keyframes blink {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0;
-  }
+/* Decorative underline stroke for headlines */
+@utility ink-underline {
+  text-decoration-line: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
 }
 
 /* No-JS fallback: scroll-reveal wrappers must show their content */
@@ -154,7 +157,6 @@ body {
   }
 }
 
-/* Honor reduced-motion globally for keyframe animations */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

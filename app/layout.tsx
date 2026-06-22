@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Fraunces } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -12,9 +12,15 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const title = "Bulk Job Applying — apply to hundreds of jobs from your terminal";
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const title = "Bulk Job Applying — a roadmap to your next job";
 const description =
-  "jobapply is a CLI that scrapes hiring emails from LinkedIn Posts and sends personalized job applications with your resume attached — in batches, from the command line.";
+  "jobapply is a CLI that scrapes hiring emails from LinkedIn Posts and sends personalized job applications with your résumé attached — in batches, from the command line. A roadmap for your job search.";
 
 export const metadata: Metadata = {
   title: {
@@ -30,7 +36,6 @@ export const metadata: Metadata = {
     "cold email",
     "Nodemailer",
     "Puppeteer",
-    "MERN developer jobs",
     "bulk apply",
   ],
   authors: [{ name: "Danish Ansari" }],
@@ -48,8 +53,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0e0f",
-  colorScheme: "dark",
+  themeColor: "#f3ead7",
+  colorScheme: "light",
 };
 
 export default function RootLayout({
@@ -60,10 +65,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} h-full antialiased`}
       data-scroll-behavior="smooth"
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground">
+      <body className="min-h-full flex flex-col bg-paper text-ink">
         {children}
       </body>
     </html>
